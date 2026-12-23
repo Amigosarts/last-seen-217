@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yourname.lastseen217"
+    namespace = "com.amigosarts.lastseen217"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // Placeholder ID from GAME_SPEC.md Section 10: replace "yourname" before publishing.
-        applicationId = "com.yourname.lastseen217"
+        applicationId = "com.amigosarts.lastseen217"
         minSdk = 24
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

@@ -630,7 +630,7 @@ test/
 
 > If anything earlier in this spec conflicts with this section, **Section 10 wins**.
 
-1. **Name and Android ID:** Display name is `"Last Seen: 2:17 AM"` for now (kept easy to change in one place). `applicationId`: `com.yourname.lastseen217` (placeholder — replace `yourname` before publishing).
+1. **Name and Android ID:** Display name is `"Last Seen: 2:17 AM"` for now (kept easy to change in one place). `applicationId`: `com.amigosarts.lastseen217`.
 2. **Font:** **Nunito**, bundled locally in `assets/fonts/` with its licence.
 3. **Ch 1 silence:** Not a timed reply. When the player taps `"(say nothing)"`, wait 5 seconds, then show Meera's line (`"i can see you're online idiot"`). The timer-off setting does not affect it.
 4. **K1 lie timeout:** Use a separate reply when the timer runs out, then continue to the same line. No honesty change:

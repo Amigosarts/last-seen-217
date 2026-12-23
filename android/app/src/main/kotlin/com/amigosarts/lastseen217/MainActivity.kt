@@ -1,4 +1,4 @@
-package com.yourname.lastseen217
+package com.amigosarts.lastseen217
 
 import android.os.Bundle
 import androidx.core.view.WindowCompat
