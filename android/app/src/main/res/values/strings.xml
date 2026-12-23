@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Single place to update the Android launcher display name (see GAME_SPEC.md Section 10). -->
+    <string name="app_name">Last Seen: 2:17 AM</string>
+</resources>
