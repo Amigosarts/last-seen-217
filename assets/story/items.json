@@ -1,0 +1,58 @@
+{
+  "tunes": {
+    "playlistTitle": "radio 217 bangers",
+    "tracks": [
+      "Power Cut Lullaby",
+      "Terrace Weather",
+      "Sir (The Pigeon Song)",
+      "Last Bus Home",
+      "Maggi at Midnight",
+      "Two Chairs",
+      "Signal Lost",
+      "Population Us"
+    ]
+  },
+  "items": [
+    { "id": "photo_wall_clock", "app": "gallery", "title": "Wall clock", "category": "photo", "startsUnlocked": true, "caption": "2:17" },
+    { "id": "photo_bus_stop", "app": "gallery", "title": "Bus stop", "category": "photo", "startsUnlocked": true },
+    { "id": "photo_two_tickets", "app": "gallery", "title": "Two tickets", "category": "photo", "startsUnlocked": true },
+    { "id": "photo_mela", "app": "gallery", "title": "Mela", "category": "photo", "startsUnlocked": true },
+    { "id": "photo_school_gate", "app": "gallery", "title": "School gate", "category": "photo", "startsUnlocked": true },
+
+    { "id": "photo_terrace_mic", "app": "gallery", "title": "Terrace mic", "category": "photo", "startsUnlocked": false },
+    { "id": "photo_fake_smile", "app": "gallery", "title": "Fake smile", "category": "photo", "startsUnlocked": false },
+    { "id": "photo_meme", "app": "gallery", "title": "Terrace joke", "category": "photo", "startsUnlocked": false },
+    { "id": "photo_birthday", "app": "gallery", "title": "Birthday cake", "category": "photo", "startsUnlocked": false },
+    { "id": "photo_empty_chair", "app": "gallery", "title": "Empty chair", "category": "photo", "startsUnlocked": false },
+
+    { "id": "ch4_gift", "app": "gallery", "title": "Wrapped gift", "category": "puzzle_photo", "startsUnlocked": false, "dateLabel": "4:10 PM, 90%" },
+    { "id": "ch4_shoes", "app": "gallery", "title": "Shoes by the door", "category": "puzzle_photo", "startsUnlocked": false, "dateLabel": "6:30 PM, 74%" },
+    { "id": "ch4_bus_here", "app": "gallery", "title": "Bus arriving", "category": "puzzle_photo", "startsUnlocked": false, "dateLabel": "7:05 PM, 66%" },
+    { "id": "ch4_bus_gone", "app": "gallery", "title": "Bus gone", "category": "puzzle_photo", "startsUnlocked": false, "dateLabel": "7:06 PM, 65%" },
+    { "id": "ch4_drawer", "app": "gallery", "title": "Gift in drawer", "category": "puzzle_photo", "startsUnlocked": false, "dateLabel": "9:40 PM, 31%" },
+
+    { "id": "album_217_1", "app": "gallery", "title": "217 - 1", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
+    { "id": "album_217_2", "app": "gallery", "title": "217 - 2", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
+    { "id": "album_217_3", "app": "gallery", "title": "217 - 3", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
+    { "id": "album_217_4", "app": "gallery", "title": "217 - 4", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
+    { "id": "album_217_5", "app": "gallery", "title": "217 - 5", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
+
+    { "id": "voice_episode_1", "app": "recorder", "title": "Episode 1", "category": "voice", "startsUnlocked": true },
+    { "id": "voice_ep40_1", "app": "recorder", "title": "Episode 40 (clip 1)", "category": "voice", "startsUnlocked": false, "caption": "good evening nagpur, population: us." },
+    { "id": "voice_ep40_2", "app": "recorder", "title": "Episode 40 (clip 2)", "category": "voice", "startsUnlocked": false, "caption": "tonight's topic. things we'll be too cool for in bengaluru." },
+    { "id": "voice_ep40_3", "app": "recorder", "title": "Episode 40 (clip 3)", "category": "voice", "startsUnlocked": false, "caption": "number one, being scared. because there'll be two of us." },
+    { "id": "voice_ep40_4", "app": "recorder", "title": "Episode 40 (clip 4)", "category": "voice", "startsUnlocked": false, "caption": "...aarav if you're hearing this alone, you're late. as usual." },
+    { "id": "voice_congrats", "app": "recorder", "title": "Congrats", "category": "voice", "startsUnlocked": false },
+    { "id": "voice_long_night", "app": "recorder", "title": "Long night", "category": "voice", "startsUnlocked": false },
+    { "id": "voice_episode_41", "app": "recorder", "title": "Episode 41", "category": "voice", "startsUnlocked": false },
+
+    { "id": "note_episode_ideas", "app": "notes", "title": "Episode ideas", "category": "note", "startsUnlocked": true },
+    { "id": "note_bengaluru_list", "app": "notes", "title": "Bengaluru list", "category": "note", "startsUnlocked": true },
+    { "id": "note_in_case", "app": "notes", "title": "In case", "category": "note", "startsUnlocked": true },
+    { "id": "note_three_missed_calls", "app": "notes", "title": "Three missed calls", "category": "note", "startsUnlocked": false },
+    { "id": "note_goodnight", "app": "notes", "title": "Goodnight", "category": "note", "startsUnlocked": false },
+    { "id": "note_admission_email", "app": "notes", "title": "Admission email", "category": "note", "startsUnlocked": false, "dateLabel": "3 November 2025" },
+
+    { "id": "tune_liar_playlist", "app": "tunes", "title": "songs aarav pretended to hear", "category": "playlist", "startsUnlocked": false }
+  ]
+}

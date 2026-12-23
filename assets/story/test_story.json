@@ -1,0 +1,64 @@
+{
+  "chapter": 1,
+  "start": "t_open",
+  "initialClock": {
+    "timeText": "2:14 AM",
+    "dateText": "Thu, 12 Nov",
+    "isHighlighted": false
+  },
+  "nodes": {
+    "t_open": {
+      "chat": "test_contact",
+      "messages": [
+        { "from": "test_contact", "text": "test ping one", "typingMs": 400 },
+        { "from": "test_contact", "text": "test ping two", "typingMs": 600 }
+      ],
+      "choices": [
+        {
+          "id": "t_truth",
+          "text": "test honest reply",
+          "effects": [
+            { "type": "setFlag", "key": "test_choice", "value": "honest" },
+            { "type": "addHonesty", "value": 1 },
+            { "type": "ripple", "gain": "photo_terrace_mic", "lose": "photo_bus_stop" }
+          ],
+          "next": "t_timed"
+        },
+        {
+          "id": "t_dodge",
+          "text": "test dodge reply",
+          "effects": [
+            { "type": "setFlag", "key": "test_choice", "value": "dodge" },
+            { "type": "ripple", "gain": "tune_liar_playlist", "lose": "note_episode_ideas" }
+          ],
+          "next": "t_timed"
+        }
+      ]
+    },
+    "t_timed": {
+      "chat": "test_contact",
+      "messages": [
+        { "from": "test_contact", "text": "quick test question", "typingMs": 300 }
+      ],
+      "timerMs": 8000,
+      "onTimeout": "t_end",
+      "choices": [
+        {
+          "id": "t_answer",
+          "text": "test answer",
+          "next": "t_end"
+        }
+      ]
+    },
+    "t_end": {
+      "chat": "test_contact",
+      "messages": [
+        { "from": "test_contact", "text": "test complete", "typingMs": 200 }
+      ],
+      "effects": [
+        { "type": "setClock", "timeText": "2:17 AM", "dateText": "Thu, 12 Nov", "isHighlighted": true },
+        { "type": "endChapter", "chapter": 1 }
+      ]
+    }
+  }
+}
