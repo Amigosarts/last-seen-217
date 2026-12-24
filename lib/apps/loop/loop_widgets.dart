@@ -702,22 +702,29 @@ class LoopReplyTray extends StatelessWidget {
                 text: composingText,
                 isSilence: composingIsSilence,
               )
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showTimerLine && timerDurationMs != null)
-                    LoopTimerLine(
-                      durationMs: timerDurationMs!,
-                      runId: timerRunId,
-                    ),
-                  for (var i = 0; i < choices.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 8),
-                    _ReplyOptionButton(
-                      choice: choices[i],
-                      onTap: () => onSelectChoice(choices[i].id),
-                    ),
-                  ],
-                ],
+            : ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.46,
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (showTimerLine && timerDurationMs != null)
+                        LoopTimerLine(
+                          durationMs: timerDurationMs!,
+                          runId: timerRunId,
+                        ),
+                      for (var i = 0; i < choices.length; i++) ...[
+                        if (i > 0) const SizedBox(height: 8),
+                        _ReplyOptionButton(
+                          choice: choices[i],
+                          onTap: () => onSelectChoice(choices[i].id),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
       ),
     );

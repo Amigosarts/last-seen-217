@@ -190,7 +190,7 @@ class _DebugStoryBar extends StatelessWidget {
                 foregroundColor: PebbleColors.lamp,
                 backgroundColor: PebbleColors.lampDim,
                 minimumSize: const Size(48, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -201,8 +201,7 @@ class _DebugStoryBar extends StatelessWidget {
               ),
               label: Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
               ),
             ),
           ),

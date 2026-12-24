@@ -96,7 +96,10 @@ class HomeScreen extends ConsumerWidget {
                         crossAxisCount: 2,
                         mainAxisSpacing: isCompact ? 12 : 14,
                         crossAxisSpacing: isCompact ? 12 : 14,
-                        childAspectRatio: isCompact ? 1.32 : 1.08,
+                        childAspectRatio: (isCompact &&
+                                MediaQuery.textScalerOf(context).scale(16) > 22)
+                            ? 0.98
+                            : (isCompact ? 1.32 : 1.08),
                         children: PebbleAppId.values.map((appId) {
                           return _AppTile(
                             appId: appId,

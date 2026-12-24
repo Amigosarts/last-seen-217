@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'app/app_config.dart';
 import 'app/router.dart';
 import 'app/theme.dart';
+import 'apps/loop/loop_controller.dart';
+import 'apps/loop/loop_save_paths.dart';
+import 'engine/engine.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,15 +29,53 @@ Future<void> main() async {
     ),
   );
 
+  // Connect SaveStore to app-private storage (zero runtime permissions).
+  // Kept in a separate file for the debug test story so restarting it never
+  // clears real story progress.
+  SaveStore? testSaveStore;
+  if (kDebugMode) {
+    try {
+      testSaveStore = await openTestStorySaveStore();
+    } catch (_) {
+      testSaveStore = null;
+    }
+  }
+
   runApp(
-    const ProviderScope(
-      child: LastSeenApp(),
+    ProviderScope(
+      overrides: [
+        if (testSaveStore != null)
+          loopEngineConfigProvider.overrideWithValue(
+            LoopEngineConfig(
+              saveStore: testSaveStore,
+              autoResumeTestStory: true,
+            ),
+          ),
+      ],
+      child: const LastSeenApp(),
     ),
   );
 }
 
-class LastSeenApp extends StatelessWidget {
+class LastSeenApp extends ConsumerStatefulWidget {
   const LastSeenApp({super.key});
+
+  @override
+  ConsumerState<LastSeenApp> createState() => _LastSeenAppState();
+}
+
+class _LastSeenAppState extends ConsumerState<LastSeenApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final config = ref.read(loopEngineConfigProvider);
+      if (kDebugMode && config.autoResumeTestStory && config.saveStore != null) {
+        ref.read(loopControllerProvider.notifier).resumeSavedTestStoryIfPresent();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

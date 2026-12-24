@@ -204,6 +204,41 @@ void main() {
 
         container.dispose();
       }
+
+      // Render 360x640 at 2.0x text scale to visually verify zero clipping.
+      {
+        final clock = FakeEngineClock();
+        final container = ProviderContainer(
+          overrides: [
+            loopEngineConfigProvider.overrideWithValue(
+              LoopEngineConfig(clock: clock, onHaptic: () {}),
+            ),
+          ],
+        );
+        final controller = container.read(loopControllerProvider.notifier);
+        controller.loadStoryChapter(storyJson: storyJson, catalog: catalog);
+        clock.elapse(const Duration(milliseconds: 3350));
+        controller.syncNow();
+
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'loop_list_small_360x640_2x',
+          size: const Size(360, 640),
+          textScale: 2.0,
+          child: const LoopAppScreen(),
+        );
+        controller.openChat('nina');
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'loop_chat_small_360x640_2x',
+          size: const Size(360, 640),
+          textScale: 2.0,
+          child: const LoopAppScreen(),
+        );
+        container.dispose();
+      }
     },
     skip: !_renderScreenshots,
   );
@@ -214,6 +249,7 @@ Future<void> _captureWithContainer(
   required ProviderContainer container,
   required String name,
   required Size size,
+  double textScale = 1.0,
   required Widget child,
 }) async {
   final key = GlobalKey();
@@ -226,6 +262,7 @@ Future<void> _captureWithContainer(
       child: MediaQuery(
         data: MediaQueryData(
           size: size,
+          textScaler: TextScaler.linear(textScale),
           padding: const EdgeInsets.only(top: 28, bottom: 16),
           viewPadding: const EdgeInsets.only(top: 28, bottom: 16),
         ),

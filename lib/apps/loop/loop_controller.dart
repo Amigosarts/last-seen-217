@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/clock_state.dart';
 import '../../engine/engine.dart';
 import 'loop_models.dart';
+import 'loop_save_paths.dart';
 
 class LoopAccessibilityNotifier extends Notifier<LoopAccessibilityState> {
   @override
@@ -39,6 +40,7 @@ class LoopEngineConfig {
   const LoopEngineConfig({
     this.clock,
     this.saveStore,
+    this.autoResumeTestStory = false,
     this.composeCharMs = 26,
     this.composeSilenceMs = 450,
     this.statusDeliveredMs = 350,
@@ -49,6 +51,7 @@ class LoopEngineConfig {
 
   final EngineClock? clock;
   final SaveStore? saveStore;
+  final bool autoResumeTestStory;
   final int composeCharMs;
   final int composeSilenceMs;
   final int statusDeliveredMs;
@@ -131,6 +134,23 @@ class LoopController extends Notifier<LoopViewState> {
 
   StoryRunner? get runner => _runner;
 
+  /// Automatically resumes the test story on app launch if a valid or
+  /// backup-recoverable save exists. If both primary and backup are damaged,
+  /// clears only the corrupt test save files and stays fresh without crashing.
+  Future<void> resumeSavedTestStoryIfPresent() async {
+    final saveStore = _config.saveStore;
+    if (saveStore == null || _runner != null || state.isLoading) return;
+
+    final loadResult = saveStore.loadSync();
+    if (loadResult.status == SaveLoadStatus.missing) return;
+    if (loadResult.status == SaveLoadStatus.corruptReset) {
+      clearSaveStore(saveStore);
+      state = const LoopViewState();
+      return;
+    }
+    await startTestStory(restart: false);
+  }
+
   /// Loads `assets/story/test_story.json` and `assets/story/items.json` and starts it.
   Future<void> startTestStory({bool restart = false}) async {
     if (state.isLoading) return;
@@ -195,8 +215,15 @@ class LoopController extends Notifier<LoopViewState> {
     _composingIsSilence = false;
 
     final saveStore = _config.saveStore;
+    if (resetSave && saveStore != null) {
+      clearSaveStore(saveStore);
+    }
+    final loadResult = resetSave ? null : saveStore?.loadSync();
+    if (loadResult?.status == SaveLoadStatus.corruptReset && saveStore != null) {
+      clearSaveStore(saveStore);
+    }
     final resumeState =
-        resetSave ? null : (initialState ?? saveStore?.loadSync().state);
+        resetSave ? null : (initialState ?? loadResult?.state);
     final a11y = ref.read(loopAccessibilityProvider);
 
     final runner = StoryRunner(
