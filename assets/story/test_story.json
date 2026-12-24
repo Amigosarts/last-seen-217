@@ -1,62 +1,147 @@
 {
   "chapter": 1,
-  "start": "t_open",
+  "start": "l_rohan_ping",
   "initialClock": {
-    "timeText": "2:14 AM",
-    "dateText": "Thu, 12 Nov",
+    "timeText": "1:58 AM",
+    "dateText": "Wed, 12 Nov",
     "isHighlighted": false
   },
+  "contacts": {
+    "rohan": {
+      "name": "Rohan",
+      "initials": "R",
+      "subtitle": "studio lab"
+    },
+    "nina": {
+      "name": "Nina",
+      "initials": "N",
+      "subtitle": "flat 4B"
+    }
+  },
   "nodes": {
-    "t_open": {
-      "chat": "test_contact",
+    "l_rohan_ping": {
+      "chat": "rohan",
+      "dateHeader": "Tue, 11 Nov",
       "messages": [
-        { "from": "test_contact", "text": "test ping one", "typingMs": 400 },
-        { "from": "test_contact", "text": "test ping two", "typingMs": 600 }
+        { "from": "rohan", "text": "hey left the spare cable on desk 3", "typingMs": 300 },
+        { "from": "rohan", "text": "locking up the studio now", "typingMs": 350 }
+      ],
+      "next": "l_nina_open"
+    },
+    "l_nina_open": {
+      "chat": "nina",
+      "dateHeader": "Wed, 12 Nov",
+      "dateHeaderExpanded": "12 November 2025",
+      "onDateHeaderTapEffects": [
+        { "type": "showToast", "text": "Date expanded." }
+      ],
+      "messages": [
+        { "from": "nina", "text": "still awake?", "typingMs": 600 },
+        { "from": "nina", "text": "the kettle on floor 4 sounds like a tiny plane", "typingMs": 1200 },
+        { "from": "nina", "text": "making tea anyway", "typingMs": 900 }
       ],
       "choices": [
         {
-          "id": "t_truth",
-          "text": "test honest reply",
+          "id": "open_tea",
+          "text": "save a cup for me",
           "effects": [
-            { "type": "setFlag", "key": "test_choice", "value": "honest" },
-            { "type": "addHonesty", "value": 1 },
-            { "type": "ripple", "gain": "photo_terrace_mic", "lose": "photo_bus_stop" }
+            { "type": "setFlag", "key": "loop_test_open", "value": "tea" },
+            { "type": "addHonesty", "value": 1 }
           ],
-          "next": "t_timed"
+          "next": "l_nina_scroll"
         },
         {
-          "id": "t_dodge",
-          "text": "test dodge reply",
+          "id": "open_sleep",
+          "text": "you should sleep soon",
           "effects": [
-            { "type": "setFlag", "key": "test_choice", "value": "dodge" },
-            { "type": "ripple", "gain": "tune_liar_playlist", "lose": "note_episode_ideas" }
+            { "type": "setFlag", "key": "loop_test_open", "value": "sleep" }
           ],
-          "next": "t_timed"
+          "next": "l_nina_scroll"
+        },
+        {
+          "id": "open_silence",
+          "text": "(say nothing)",
+          "isSilence": true,
+          "silenceDelayMs": 3000,
+          "effects": [
+            { "type": "setFlag", "key": "loop_test_open", "value": "silence" }
+          ],
+          "next": "l_nina_silence_react"
         }
       ]
     },
-    "t_timed": {
-      "chat": "test_contact",
+    "l_nina_silence_react": {
+      "chat": "nina",
       "messages": [
-        { "from": "test_contact", "text": "quick test question", "typingMs": 300 }
+        { "from": "nina", "text": "quiet tonight huh", "typingMs": 900 },
+        { "from": "nina", "text": "fair. it is pretty late", "typingMs": 1000 }
+      ],
+      "next": "l_nina_scroll"
+    },
+    "l_nina_scroll": {
+      "chat": "nina",
+      "messages": [
+        { "from": "nina", "text": "nina deleted a message", "typingMs": 700, "isDeletedHint": true },
+        { "from": "nina", "text": "ignore that typo", "typingMs": 800 },
+        { "from": "nina", "text": "rain started hitting the stairwell window", "typingMs": 1100 },
+        { "from": "nina", "text": "the hallway lamp flickered twice and stayed on", "typingMs": 1200 },
+        { "from": "nina", "text": "also forgot to tell you the roof door sticks", "typingMs": 1100 },
+        { "from": "nina", "text": "you have to pull it a bit before turning", "typingMs": 1000 },
+        { "from": "nina", "text": "anyway quick question", "typingMs": 800 }
       ],
       "timerMs": 8000,
-      "onTimeout": "t_end",
+      "onTimeout": "l_nina_timeout",
       "choices": [
         {
-          "id": "t_answer",
-          "text": "test answer",
-          "next": "t_end"
+          "id": "timed_yes",
+          "text": "bringing the spare umbrella",
+          "effects": [
+            { "type": "setFlag", "key": "loop_test_timed", "value": "yes" }
+          ],
+          "next": "l_nina_reply"
+        },
+        {
+          "id": "timed_no",
+          "text": "let us just watch the rain",
+          "effects": [
+            { "type": "setFlag", "key": "loop_test_timed", "value": "rain" }
+          ],
+          "next": "l_nina_reply"
         }
       ]
     },
-    "t_end": {
-      "chat": "test_contact",
+    "l_nina_timeout": {
+      "chat": "nina",
       "messages": [
-        { "from": "test_contact", "text": "test complete", "typingMs": 200 }
+        { "from": "nina", "text": "taking that as a slow nod", "typingMs": 800 }
+      ],
+      "next": "l_rohan_bump"
+    },
+    "l_nina_reply": {
+      "chat": "nina",
+      "messages": [
+        { "from": "nina", "text": "sounds like a plan", "typingMs": 700 },
+        { "from": "nina", "text": "goodnight for real in a minute", "typingMs": 900 }
+      ],
+      "next": "l_rohan_bump"
+    },
+    "l_rohan_bump": {
+      "chat": "rohan",
+      "messages": [
+        { "from": "rohan", "text": "found the charger too, all good", "typingMs": 600 }
       ],
       "effects": [
-        { "type": "setClock", "timeText": "2:17 AM", "dateText": "Thu, 12 Nov", "isHighlighted": true },
+        { "type": "setClock", "timeText": "2:03 AM", "dateText": "Wed, 12 Nov", "isHighlighted": true }
+      ],
+      "next": "l_nina_end"
+    },
+    "l_nina_end": {
+      "chat": "nina",
+      "messages": [
+        { "from": "nina", "text": "This message is unavailable.", "typingMs": 600, "isUnavailable": true },
+        { "from": "nina", "text": "end of test chat. night!", "typingMs": 700 }
+      ],
+      "effects": [
         { "type": "endChapter", "chapter": 1 }
       ]
     }

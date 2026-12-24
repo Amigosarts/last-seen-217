@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -9,8 +10,10 @@ import 'package:last_seen/app/home_screen.dart';
 import 'package:last_seen/app/lock_screen.dart';
 import 'package:last_seen/app/theme.dart';
 import 'package:last_seen/app/title_screen.dart';
+import 'package:last_seen/apps/loop/loop_controller.dart';
 import 'package:last_seen/apps/loop_app.dart';
 import 'package:last_seen/apps/settings_app.dart';
+import 'package:last_seen/engine/engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 const bool _renderScreenshots =
@@ -24,13 +27,21 @@ Future<void> _loadFonts() async {
     ..addFont(_loadBytes('assets/fonts/Nunito-Bold.ttf'));
   await nunitoLoader.load();
 
-  final materialFont = File(
+  final candidates = <String>[
+    if (Platform.environment['FLUTTER_ROOT'] != null)
+      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    '${File(Platform.resolvedExecutable).parent.parent.parent.parent.path}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    'C:/Users/irsha/develop/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     '/opt/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-  );
-  if (await materialFont.exists()) {
-    final iconsLoader = FontLoader('MaterialIcons')
-      ..addFont(_loadBytes(materialFont.path));
-    await iconsLoader.load();
+  ];
+  for (final path in candidates) {
+    final materialFont = File(path);
+    if (await materialFont.exists()) {
+      final iconsLoader = FontLoader('MaterialIcons')
+        ..addFont(_loadBytes(materialFont.path));
+      await iconsLoader.load();
+      break;
+    }
   }
 }
 
@@ -135,7 +146,111 @@ void main() {
         size: const Size(412, 915),
         child: SettingsAppScreen(onOpenChapters: () {}),
       );
+
+      // Render Loop chat list & active chat screens at 360x640 and 412x915.
+      final storyJson = jsonDecode(
+        File('assets/story/test_story.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final catalog = ItemCatalog.fromJson(
+        jsonDecode(File('assets/story/items.json').readAsStringSync())
+            as Map<String, dynamic>,
+      );
+
+      for (final entry in sizes.entries) {
+        final suffix = entry.key;
+        final size = entry.value;
+        final clock = FakeEngineClock();
+        final container = ProviderContainer(
+          overrides: [
+            loopEngineConfigProvider.overrideWithValue(
+              LoopEngineConfig(clock: clock, onHaptic: () {}),
+            ),
+          ],
+        );
+        final controller = container.read(loopControllerProvider.notifier);
+        controller.loadStoryChapter(storyJson: storyJson, catalog: catalog);
+        clock.elapse(const Duration(milliseconds: 3350));
+        controller.syncNow();
+
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'loop_list_$suffix',
+          size: size,
+          child: const LoopAppScreen(),
+        );
+
+        controller.openChat('nina');
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'loop_chat_replies_$suffix',
+          size: size,
+          child: const LoopAppScreen(),
+        );
+
+        // Advance into the timed reply node with deleted-message system line.
+        controller.selectChoice('open_tea');
+        clock.elapse(const Duration(milliseconds: 800));
+        clock.elapse(const Duration(milliseconds: 6700));
+        controller.syncNow();
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'loop_chat_timed_$suffix',
+          size: size,
+          child: const LoopAppScreen(),
+        );
+
+        container.dispose();
+      }
     },
     skip: !_renderScreenshots,
   );
+}
+
+Future<void> _captureWithContainer(
+  WidgetTester tester, {
+  required ProviderContainer container,
+  required String name,
+  required Size size,
+  required Widget child,
+}) async {
+  final key = GlobalKey();
+  tester.view.devicePixelRatio = 2.0;
+  tester.view.physicalSize = Size(size.width * 2, size.height * 2);
+
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MediaQuery(
+        data: MediaQueryData(
+          size: size,
+          padding: const EdgeInsets.only(top: 28, bottom: 16),
+          viewPadding: const EdgeInsets.only(top: 28, bottom: 16),
+        ),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: buildPebbleTheme(),
+          home: RepaintBoundary(
+            key: key,
+            child: child,
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pump(const Duration(milliseconds: 260));
+  await tester.pump(const Duration(milliseconds: 260));
+
+  await tester.runAsync(() async {
+    final boundary =
+        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: 2.0);
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    final file = File('test/screenshots/$name.png');
+    await file.parent.create(recursive: true);
+    await file.writeAsBytes(byteData!.buffer.asUint8List());
+    image.dispose();
+  });
 }
