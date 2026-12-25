@@ -8,11 +8,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:last_seen/app/home_screen.dart';
 import 'package:last_seen/app/lock_screen.dart';
+import 'package:last_seen/app/phone_state.dart';
 import 'package:last_seen/app/theme.dart';
 import 'package:last_seen/app/title_screen.dart';
+import 'package:last_seen/apps/gallery_app.dart';
 import 'package:last_seen/apps/loop/loop_controller.dart';
 import 'package:last_seen/apps/loop_app.dart';
+import 'package:last_seen/apps/notes_app.dart';
+import 'package:last_seen/apps/recorder_app.dart';
 import 'package:last_seen/apps/settings_app.dart';
+import 'package:last_seen/apps/tunes_app.dart';
 import 'package:last_seen/engine/engine.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -236,6 +241,62 @@ void main() {
           size: const Size(360, 640),
           textScale: 2.0,
           child: const LoopAppScreen(),
+        );
+        container.dispose();
+      }
+
+      // Render Prompt 4 apps (Gallery, Recorder, Tunes, Notes, Settings) at 360x640 and 412x915.
+      final phoneCatalog = PhoneCatalog.fromJson(
+        jsonDecode(File('assets/story/items.json').readAsStringSync())
+            as Map<String, dynamic>,
+      );
+      for (final entry in sizes.entries) {
+        final suffix = entry.key;
+        final size = entry.value;
+        final container = ProviderContainer(
+          overrides: [
+            phoneEngineConfigProvider.overrideWithValue(
+              PhoneEngineConfig(initialCatalog: phoneCatalog),
+            ),
+          ],
+        );
+        final phone = container.read(phoneStateProvider.notifier);
+        phone.triggerDebugK1Truth();
+
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'gallery_$suffix',
+          size: size,
+          child: const GalleryAppScreen(),
+        );
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'recorder_$suffix',
+          size: size,
+          child: const RecorderAppScreen(),
+        );
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'tunes_$suffix',
+          size: size,
+          child: const TunesAppScreen(),
+        );
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'notes_$suffix',
+          size: size,
+          child: const NotesAppScreen(),
+        );
+        await _captureWithContainer(
+          tester,
+          container: container,
+          name: 'settings_$suffix',
+          size: size,
+          child: SettingsAppScreen(onOpenChapters: () {}),
         );
         container.dispose();
       }

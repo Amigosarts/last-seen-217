@@ -12,6 +12,17 @@
       "Population Us"
     ]
   },
+  "storage": {
+    "usedLabel": "4.2 GB of 64 GB",
+    "rows": [
+      { "label": "Apps", "size": "1.8 GB" },
+      { "label": "Gallery", "size": "1.4 GB" },
+      { "label": "Recorder", "size": "620 MB" },
+      { "label": "Notes", "size": "12 MB" }
+    ],
+    "blockedLabel": "Blocked",
+    "blockedStatus": "Unlock required"
+  },
   "items": [
     { "id": "photo_wall_clock", "app": "gallery", "title": "Wall clock", "category": "photo", "startsUnlocked": true, "caption": "2:17" },
     { "id": "photo_bus_stop", "app": "gallery", "title": "Bus stop", "category": "photo", "startsUnlocked": true },
@@ -37,21 +48,35 @@
     { "id": "album_217_4", "app": "gallery", "title": "217 - 4", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
     { "id": "album_217_5", "app": "gallery", "title": "217 - 5", "category": "album_photo", "albumId": "217", "lockedByPuzzle": "ch1_album_217", "startsUnlocked": false },
 
-    { "id": "voice_episode_1", "app": "recorder", "title": "Episode 1", "category": "voice", "startsUnlocked": true },
-    { "id": "voice_ep40_1", "app": "recorder", "title": "Episode 40 (clip 1)", "category": "voice", "startsUnlocked": false, "caption": "good evening nagpur, population: us." },
-    { "id": "voice_ep40_2", "app": "recorder", "title": "Episode 40 (clip 2)", "category": "voice", "startsUnlocked": false, "caption": "tonight's topic. things we'll be too cool for in bengaluru." },
-    { "id": "voice_ep40_3", "app": "recorder", "title": "Episode 40 (clip 3)", "category": "voice", "startsUnlocked": false, "caption": "number one, being scared. because there'll be two of us." },
-    { "id": "voice_ep40_4", "app": "recorder", "title": "Episode 40 (clip 4)", "category": "voice", "startsUnlocked": false, "caption": "...aarav if you're hearing this alone, you're late. as usual." },
-    { "id": "voice_congrats", "app": "recorder", "title": "Congrats", "category": "voice", "startsUnlocked": false },
-    { "id": "voice_long_night", "app": "recorder", "title": "Long night", "category": "voice", "startsUnlocked": false },
-    { "id": "voice_episode_41", "app": "recorder", "title": "Episode 41", "category": "voice", "startsUnlocked": false },
+    {
+      "id": "voice_episode_1",
+      "app": "recorder",
+      "title": "Episode 1",
+      "category": "voice",
+      "startsUnlocked": true,
+      "dateLabel": "2:17 AM",
+      "durationMs": 9000,
+      "caption": "power is back. recording test one.",
+      "timedCaptions": [
+        { "atMs": 0, "text": "[static hum]" },
+        { "atMs": 2200, "text": "power is back. check the clock." },
+        { "atMs": 5200, "text": "2:17. guess that's our time now." }
+      ]
+    },
+    { "id": "voice_ep40_1", "app": "recorder", "title": "Episode 40 (clip 1)", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "good evening nagpur, population: us." },
+    { "id": "voice_ep40_2", "app": "recorder", "title": "Episode 40 (clip 2)", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "tonight's topic. things we'll be too cool for in bengaluru." },
+    { "id": "voice_ep40_3", "app": "recorder", "title": "Episode 40 (clip 3)", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "number one, being scared. because there'll be two of us." },
+    { "id": "voice_ep40_4", "app": "recorder", "title": "Episode 40 (clip 4)", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "...aarav if you're hearing this alone, you're late. as usual." },
+    { "id": "voice_congrats", "app": "recorder", "title": "Congrats", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "[caption pending]" },
+    { "id": "voice_long_night", "app": "recorder", "title": "Long night", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "[caption pending]" },
+    { "id": "voice_episode_41", "app": "recorder", "title": "Episode 41", "category": "voice", "startsUnlocked": false, "durationMs": 6000, "caption": "[caption pending]" },
 
-    { "id": "note_episode_ideas", "app": "notes", "title": "Episode ideas", "category": "note", "startsUnlocked": true },
-    { "id": "note_bengaluru_list", "app": "notes", "title": "Bengaluru list", "category": "note", "startsUnlocked": true },
-    { "id": "note_in_case", "app": "notes", "title": "In case", "category": "note", "startsUnlocked": true },
-    { "id": "note_three_missed_calls", "app": "notes", "title": "Three missed calls", "category": "note", "startsUnlocked": false },
-    { "id": "note_goodnight", "app": "notes", "title": "Goodnight", "category": "note", "startsUnlocked": false },
-    { "id": "note_admission_email", "app": "notes", "title": "Admission email", "category": "note", "startsUnlocked": false, "dateLabel": "3 November 2025" },
+    { "id": "note_episode_ideas", "app": "notes", "title": "Episode ideas", "category": "note", "startsUnlocked": true, "pinned": true, "body": "rain sounds from the terrace\nwhy the fan clicks on speed 3\nlate night chai rankings" },
+    { "id": "note_bengaluru_list", "app": "notes", "title": "Bengaluru list", "category": "note", "startsUnlocked": true, "body": "cheap headphones\nextension board\nbus pass" },
+    { "id": "note_in_case", "app": "notes", "title": "In case", "category": "note", "startsUnlocked": true, "body": "spare batteries in the blue tin\nbackup mic foam under the desk" },
+    { "id": "note_three_missed_calls", "app": "notes", "title": "Three missed calls", "category": "note", "startsUnlocked": false, "body": "three missed calls." },
+    { "id": "note_goodnight", "app": "notes", "title": "Goodnight", "category": "note", "startsUnlocked": false, "body": "goodnight." },
+    { "id": "note_admission_email", "app": "notes", "title": "Admission email", "category": "note", "startsUnlocked": false, "dateLabel": "3 November 2025", "body": "seat confirmed. deposit paid." },
 
     { "id": "tune_liar_playlist", "app": "tunes", "title": "songs aarav pretended to hear", "category": "playlist", "startsUnlocked": false }
   ]

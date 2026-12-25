@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../apps/gallery_app.dart';
@@ -9,6 +10,7 @@ import '../apps/tunes_app.dart';
 import 'home_screen.dart';
 import 'lock_screen.dart';
 import 'pebble_app_id.dart';
+import 'phone_state.dart';
 import 'title_screen.dart';
 
 /// Route names for the shell navigation stack.
@@ -80,10 +82,13 @@ Route<void> onGeneratePebbleRoute(RouteSettings settings) {
       ),
     PebbleRoutes.home => _calmRoute(
         settings,
-        Builder(
-          builder: (context) => HomeScreen(
-            onOpenApp: (appId) =>
-                Navigator.of(context).pushNamed(PebbleRoutes.forApp(appId)),
+        Consumer(
+          builder: (context, ref, _) => HomeScreen(
+            badgedApps: ref.watch(phoneStateProvider).badgedApps,
+            onOpenApp: (appId) {
+              ref.read(phoneStateProvider.notifier).clearAppBadge(appId);
+              Navigator.of(context).pushNamed(PebbleRoutes.forApp(appId));
+            },
             onLockPhone: () => Navigator.of(context).maybePop(),
           ),
         ),
